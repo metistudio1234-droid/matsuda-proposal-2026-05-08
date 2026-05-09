@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>業務改善PJT 議論まとめ｜AIバディ 松田さんチーム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root {
+  --bg: #fafbfc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --primary: #2563eb;
+  --primary-light: #dbeafe;
+  --primary-dark: #1e40af;
+  --accent: #f59e0b;
+  --accent-light: #fef3c7;
+  --success: #16a34a;
+  --success-light: #dcfce7;
+  --warn: #ea580c;
+  --warn-light: #ffedd5;
+  --gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 4px 12px rgba(15, 23, 42, 0.08), 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.gradient-bar {
+  height: 4px;
+  background: var(--gradient);
+  width: 100%;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 56px 32px 80px;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 56px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+.hero-left { flex: 1; }
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  text-transform: uppercase;
+  background: var(--primary-light);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+.hero h1 .gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin: 0;
+}
+.hero-right {
+  text-align: right;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.hero-right .date {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Intro callout */
+.intro {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 48px;
+  font-size: 15px;
+  color: var(--text-muted);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Section */
+section {
+  margin-bottom: 56px;
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.section-num {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+}
+.section-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.section-status {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-left: 8px;
+  background: var(--success-light);
+  color: var(--success);
+  text-transform: uppercase;
+}
+.section-tagline {
+  font-size: 17px;
+  color: var(--text);
+  margin: 0 0 28px;
+  font-weight: 500;
+  font-style: italic;
+}
+.section-tagline::before { content: '“ '; color: var(--primary); }
+.section-tagline::after { content: ' ”'; color: var(--primary); }
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 16px;
+}
+
+/* Bullet list */
+.bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.bullets li {
+  position: relative;
+  padding: 8px 0 8px 28px;
+  font-size: 15px;
+}
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 17px;
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+.bullets li strong {
+  color: var(--text);
+  background: var(--primary-light);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* Mermaid container */
+.mermaid-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+.mermaid { text-align: center; }
+
+/* Stats grid */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 32px 0;
+}
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.stat:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+.stat-num {
+  font-family: 'Inter', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.1;
+}
+.stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+}
+
+/* Cycle box */
+.cycle {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  font-size: 13px;
+  color: var(--text);
+  white-space: pre-wrap;
+  line-height: 1.9;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Phase table */
+.phase-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 16px 0;
+  font-size: 14px;
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+.phase-table th, .phase-table td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.phase-table thead th {
+  background: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.phase-table tbody tr:last-child td { border-bottom: none; }
+.phase-table tbody tr:hover { background: #fafbfc; }
+.phase-table .badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+.phase-table .badge.now { background: var(--success-light); color: var(--success); }
+.phase-table .badge.next { background: var(--accent-light); color: #b45309; }
+.phase-table .num {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text);
+}
+
+/* Principles grid */
+.principles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.principle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+.principle .num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+.principle .title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.principle .desc {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Action lists */
+.action-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.action-block h3 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.action-block h3 .who {
+  background: var(--primary);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+.action-block h3.matsuda .who {
+  background: var(--accent);
+  color: white;
+}
+.action-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.action-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+}
+.action-list li:last-child { border-bottom: none; }
+.action-list .check {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-radius: 5px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.action-list .due {
+  margin-left: auto;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: #f1f5f9;
+  padding: 3px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* Footer */
+.footer {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .container { padding: 32px 20px 64px; }
+  .hero { flex-direction: column; gap: 16px; }
+  .hero-right { text-align: left; }
+  .hero h1 { font-size: 30px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .principles { grid-template-columns: 1fr; }
+  .section-num { font-size: 26px; }
+  .section-title { font-size: 22px; }
+}
+
+@media print {
+  .container { max-width: 100%; padding: 24px; }
+  .stat:hover { transform: none; box-shadow: var(--shadow-sm); }
+  .mermaid-wrap, .card, .action-block, .stat, .principle { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="gradient-bar"></div>
+
+<div class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-left">
+      <span class="hero-eyebrow">AI バディ ／ 松田さんチーム</span>
+      <h1>業務改善PJT <span class="gradient-text">議論まとめ</span></h1>
+      <p class="hero-sub">② 商談監査DB ／ ③ OKR・KPI進捗管理</p>
+    </div>
+    <div class="hero-right">
+      <div class="date">2026.05.08</div>
+      <div>キックオフ MTG 議論内容</div>
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <div class="intro">
+    昨日（5/8）のMTGで合意した方向性と、これからの動きを整理した確認資料です。詳細は次回以降のSlack協議で具体化していきます。
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">26</div>
+      <div class="stat-label">連携対象部署</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Phase 段階展開</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1日3件</div>
+      <div class="stat-label">朝サマリDM</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6月末</div>
+      <div class="stat-label">v1リリース目標</div>
+    </div>
+  </div>
+
+  <!-- ① -->
+  <section>
+    <div class="section-header">
+      <span class="section-num">①</span>
+      <h2 class="section-title">タスク可視化・リマインド</h2>
+      <span class="section-status">着手済</span>
+    </div>
+    <p class="section-tagline">Geminiメモから議事録ベースでタスク抽出 → Slack DM配信</p>
+    <div class="card">
+      <ul class="bullets">
+        <li>Geminiメモから <strong>タスク抽出＆期日決定</strong> → 期日にSlackリマインド</li>
+        <li>松田さんから他者への指示は <strong>松田さんのDM経由</strong> でリマインド配信</li>
+        <li>朝のタスク連携の仕組みは構築完了。実装フェーズに移行</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ② -->
+  <section>
+    <div class="section-header">
+      <span class="section-num">②</span>
+      <h2 class="section-title">商談監査DB</h2>
+    </div>
+    <p class="section-tagline">監査が回るほど、勝ちパターンが蓄積される営業AIインフラ</p>
+
+    <div class="card">
+      <h3>議論で合意した内容</h3>
+      <ul class="bullets">
+        <li>個別相談の <strong>統合データベース</strong> を構築する</li>
+        <li>全体を俯瞰できる <strong>管理画面</strong>（代理店別ヒートマップ／担当営業別推移／成約率×監査スコア相関）を作成</li>
+        <li>問題発生時は <strong>Slack DM通知</strong> で代理店FB起点に</li>
+        <li>こんまり氏と3者MTGで既存システム構造を把握</li>
+        <li><strong>高木もセールス・コンプラ観点で評価基準見直しに参加</strong>（協働方針）</li>
+        <li>松田さん理想：<strong>不合格基準の精度向上＋千葉さんチェック結果のデータ集計</strong></li>
+      </ul>
+    </div>
+
+    <div class="mermaid-wrap">
+      <pre class="mermaid">
+flowchart LR
+    A["L0 一次データ層<br/>動画→文字起こし"]
+    B["L1 監査エンジン<br/>4軸100点評点 GAS<br/>こんまり氏"]
+    C["L2 統合DB<br/>BigQuery"]
+    D["L3 経営ダッシュボード<br/>Looker Studio"]
+    E["L3b AI営業コーチ<br/>※M2以降"]
+    F["L4 Slack DM<br/>代理店FB起点"]
+
+    A --> B --> C
+    C --> D --> F
+    C --> E
+
+    classDef phase1 fill:#DBEAFE,stroke:#2563EB,stroke-width:2px,color:#0F172A
+    classDef phase2 fill:#FED7AA,stroke:#EA580C,stroke-width:2px,color:#0F172A
+    classDef external fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,color:#0F172A
+    classDef action fill:#BBF7D0,stroke:#16A34A,stroke-width:2px,color:#0F172A
+
+    class A,B external
+    class C,D phase1
+    class E phase2
+    class F action
+      </pre>
+    </div>
+
+    <div class="card">
+      <h3>現状運用の整理</h3>
+      <ul class="bullets">
+        <li>Slack上で不合格・要確認案件を <strong>デイリー共有</strong> 中</li>
+        <li>マーケ担当 <strong>亀井さん</strong> ／代理店管理 <strong>千葉さん</strong> が連携</li>
+        <li>不合格案件への即時FB／指導は実施済</li>
+        <li><strong>全体をまとめた数値把握の仕組みが不足</strong> ← ここを今回構築</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ③ -->
+  <section>
+    <div class="section-header">
+      <span class="section-num">③</span>
+      <h2 class="section-title">OKR・KPI進捗管理</h2>
+    </div>
+    <p class="section-tagline">松田さんが介入すべきところだけが浮かび上がる、自走するOKRレーダー</p>
+
+    <div class="card">
+      <h3>議論で合意した内容</h3>
+      <ul class="bullets">
+        <li>各部署のデータをAIでキャッチアップ → OKRに対する進捗を可視化</li>
+        <li>LLMで <strong>「順調／要注意／要介入」</strong> を3段階自動判定</li>
+        <li>松田さんへ <strong>Slack DM</strong> でレポート＆介入ポイント通知</li>
+        <li><strong>OKRと月次KPIを分離運用</strong>：OKR=長期目標 ／ KPI=月次柔軟運用</li>
+        <li>松田さんが重要視する数値を <strong>「松田フィルター」</strong> として別管理</li>
+        <li>来週以降、<strong>松田さん×高木で各事業部担当者にヒアリング同行</strong></li>
+        <li>インパクトの高い部分から優先着手</li>
+      </ul>
+    </div>
+
+    <div class="mermaid-wrap">
+      <pre class="mermaid">
+flowchart LR
+    A1["L0a OKR定義マスタ<br/>※既存スプシ集約済"]
+    A2["L0b 各部署 実績ソース<br/>スプシ/Notion/Slack"]
+    B["L1 集約レイヤ<br/>定義×実績スキャン"]
+    C["L2 LLM進捗判定<br/>順調 / 要注意 / 要介入"]
+    F["松田フィルター<br/>重要数値の別管理"]
+    D1["朝サマリDM<br/>今日見るべき3件"]
+    D2["週次PDFレポート"]
+    D3["Looker全社俯瞰"]
+    E["L4 アクション支援<br/>※M2以降"]
+
+    A1 --> B
+    A2 --> B
+    B --> C
+    C --> F
+    C --> D1
+    C --> D2
+    C --> D3
+    F --> D1
+    D1 --> E
+
+    classDef phase1 fill:#DBEAFE,stroke:#2563EB,stroke-width:2px,color:#0F172A
+    classDef phase2 fill:#FED7AA,stroke:#EA580C,stroke-width:2px,color:#0F172A
+    classDef external fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,color:#0F172A
+    classDef accent fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#0F172A
+
+    class A1,A2 external
+    class B,C,D1,D2,D3 phase1
+    class F accent
+    class E phase2
+      </pre>
+    </div>
+
+    <div class="card">
+      <h3>進め方：1部署ずつサイクル</h3>
+      <div class="cycle">[1部署あたり]
+ ① 事前準備：マスタスプシでOKR/KPI確認 → ヒアリングフォーカス決定
+ ② ヒアリング実行（松田さん × 高木 同行型）
+ ③ 実数値キャッチアップ方法を決定
+ ④ 実装（その部署分の実績スキャナ・アダプタ）
+       ↓
+ ⑤ 数部署進んだ時点で次の事業本部にも並列着手</div>
+    </div>
+
+    <div class="card">
+      <h3>連携対象：26部署を5 Phaseで展開</h3>
+      <table class="phase-table">
+        <thead>
+          <tr>
+            <th>Phase</th>
+            <th>事業本部</th>
+            <th>配下数</th>
+            <th>状態</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge now">Phase 1</span></td>
+            <td>マーケティング事業本部</td>
+            <td class="num">11</td>
+            <td>即着手</td>
+          </tr>
+          <tr>
+            <td><span class="badge next">Phase 2</span></td>
+            <td>コミュニティ事業本部</td>
+            <td class="num">7</td>
+            <td>並列着手（数部署進んだ時点）</td>
+          </tr>
+          <tr>
+            <td><span class="badge">Phase 3</span></td>
+            <td>法人事業本部</td>
+            <td class="num">5</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><span class="badge">Phase 4</span></td>
+            <td>デザイン部</td>
+            <td class="num">1</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><span class="badge">Phase 5</span></td>
+            <td>開発部</td>
+            <td class="num">1</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px;color:var(--text-muted);margin:12px 0 0;">※OKR未策定7部署（法務／経企／管理本部／財務経理／総務／人事／人事本部）は当面対象外</p>
+    </div>
+  </section>
+
+  <!-- COMMON PRINCIPLES -->
+  <section>
+    <div class="section-header">
+      <h2 class="section-title">共通の設計思想</h2>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <div class="num">PRINCIPLE 01</div>
+        <div class="title">既存資産を壊さない</div>
+        <div class="desc">こんまり氏GAS／本部長スプシは触らない。②は評価基準見直しを協働。</div>
+      </div>
+      <div class="principle">
+        <div class="num">PRINCIPLE 02</div>
+        <div class="title">松田さんは「読む」より「捌く」</div>
+        <div class="desc">1日3件のDMで全社俯瞰が回る。スプシは開かなくていい。</div>
+      </div>
+      <div class="principle">
+        <div class="num">PRINCIPLE 03</div>
+        <div class="title">通知基盤の共通化</div>
+        <div class="desc">①②③で松田さんDM経由のリマインド層を共有し、開発工数を圧縮。</div>
+      </div>
+      <div class="principle">
+        <div class="num">PRINCIPLE 04</div>
+        <div class="title">データを貯めて将来資産化</div>
+        <div class="desc">②は営業コーチへ／③はIPO資料・取締役会資料へ進化。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-header">
+      <h2 class="section-title">ネクストアクション</h2>
+    </div>
+    <div class="action-block">
+      <h3><span class="who">高木</span></h3>
+      <ul class="action-list">
+        <li><span class="check"></span> こんまり氏MTG設定（②データベース構築開始のため） <span class="due">~ 5/12</span></li>
+        <li><span class="check"></span> 各事業部担当者へKPIヒアリング（松田さん同行型） <span class="due">~ 5/15</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="footer">
+    AI バディ ／ 松田さんチーム ／ 業務改善PJT 議論まとめ ／ 2026.05.08
+  </div>
+
+</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    fontFamily: "'Inter', 'Noto Sans JP', system-ui, sans-serif",
+    themeVariables: {
+      fontSize: '14px',
+      primaryColor: '#DBEAFE',
+      primaryTextColor: '#0F172A',
+      primaryBorderColor: '#2563EB',
+      lineColor: '#94A3B8',
+      tertiaryColor: '#F8FAFC'
+    },
+    flowchart: {
+      curve: 'basis',
+      padding: 20,
+      nodeSpacing: 50,
+      rankSpacing: 60
+    }
+  });
+</script>
+
+</body>
+</html>
